@@ -26,7 +26,7 @@ let db;
 
 // Endopoint de bienvenida
 app.get("/", async (req, res) => {
-  return "API FUNCIONONANDO"
+  res.send("API FUNCIONANDO");
 });
 
 // Endpoint para recuperar todas las tecnologias
@@ -52,7 +52,7 @@ app.post("/api/tecnology", async (req, res) => {
     }
 
     // Consulta para crear la nueva tecnologia
-    let tecnologyCreate = await db.execute(`INSERT INTO ${table} (name, category, rating) VALUES (?, ?, ?)`, [name, category, rating]);
+    const tecnologyCreate = await db.execute(`INSERT INTO ${table} (name, category, rating) VALUES (?, ?, ?)`, [name, category, rating]);
 
     // Nueva tecnologia datos
     const newTecnology = {
